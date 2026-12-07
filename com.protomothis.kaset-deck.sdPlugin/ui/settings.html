@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Kaset Deck</title>
+		<style>
+			:root {
+				color-scheme: dark;
+			}
+			body {
+				margin: 0;
+				padding: 8px 12px 16px;
+				font:
+					12px/1.45 -apple-system,
+					"Apple SD Gothic Neo",
+					"Hiragino Sans",
+					sans-serif;
+				color: #d8d8d8;
+				background: #2d2d2d;
+			}
+			h3 {
+				margin: 14px 0 6px;
+				font-size: 12px;
+				color: #fff;
+			}
+			select {
+				width: 100%;
+				background: #3d3d3d;
+				color: #fff;
+				border: 1px solid #555;
+				border-radius: 3px;
+				padding: 4px 6px;
+				font: inherit;
+			}
+		</style>
+	</head>
+	<body>
+		<h3 id="label"></h3>
+		<select id="volumeStep"></select>
+
+		<script>
+			const TEXT = {
+				en: { label: "Volume per dial tick" },
+				ko: { label: "다이얼 한 칸당 볼륨" },
+				ja: { label: "ダイヤル1目盛りの音量" },
+			};
+			const STEPS = [1, 2, 5, 10];
+			let ws,
+				uuid,
+				settings = {};
+
+			function render(lang) {
+				const T =
+					TEXT[
+						String(lang ?? "en")
+							.toLowerCase()
+							.split(/[-_]/)[0]
+					] ?? TEXT.en;
+				document.getElementById("label").textContent = T.label;
+				const sel = document.getElementById("volumeStep");
+				sel.innerHTML = STEPS.map((v) => `<option value="${v}">${v}%</option>`).join("");
+				sel.value = String(settings.volumeStep ?? 2);
+				sel.onchange = () => {
+					settings = { ...settings, volumeStep: Number(sel.value) };
+					ws?.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
+				};
+			}
+
+			// Called by Stream Deck when the property inspector loads.
+			window.connectElgatoStreamDeckSocket = (port, inUUID, registerEvent, info, actionInfo) => {
+				uuid = inUUID;
+				settings = JSON.parse(actionInfo).payload?.settings ?? {};
+				let lang;
+				try {
+					lang = JSON.parse(info).application?.language;
+				} catch {}
+				render(lang);
+				ws = new WebSocket("ws://127.0.0.1:" + port);
+				ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+			};
+		</script>
+	</body>
+</html>

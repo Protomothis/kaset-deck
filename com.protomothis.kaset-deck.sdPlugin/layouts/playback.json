@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+	"id": "kaset-playback",
+	"controller": "Encoder",
+	"items": [
+		{
+			"key": "bg",
+			"type": "pixmap",
+			"rect": [0, 0, 200, 100],
+			"zOrder": 0
+		},
+		{
+			"key": "art",
+			"type": "pixmap",
+			"rect": [6, 8, 52, 52],
+			"zOrder": 1
+		},
+		{
+			"key": "title",
+			"type": "text",
+			"rect": [64, 8, 130, 22],
+			"font": {
+				"size": 15,
+				"weight": 700
+			},
+			"alignment": "left",
+			"text-overflow": "fade",
+			"value": "",
+			"zOrder": 1
+		},
+		{
+			"key": "artist",
+			"type": "text",
+			"rect": [64, 32, 130, 18],
+			"font": {
+				"size": 12,
+				"weight": 400
+			},
+			"color": "#c8c8c8",
+			"alignment": "left",
+			"text-overflow": "fade",
+			"value": "",
+			"zOrder": 1
+		},
+		{
+			"key": "progress",
+			"type": "bar",
+			"rect": [6, 68, 188, 8],
+			"subtype": 0,
+			"bar_bg_c": "#4a4a4a",
+			"bar_fill_c": "#1ed760",
+			"border_w": 0,
+			"range": {
+				"min": 0,
+				"max": 100
+			},
+			"value": 0,
+			"zOrder": 1
+		},
+		{
+			"key": "elapsed",
+			"type": "text",
+			"rect": [6, 80, 90, 16],
+			"font": {
+				"size": 11,
+				"weight": 400
+			},
+			"color": "#c8c8c8",
+			"alignment": "left",
+			"value": "",
+			"zOrder": 1
+		},
+		{
+			"key": "remaining",
+			"type": "text",
+			"rect": [104, 80, 90, 16],
+			"font": {
+				"size": 11,
+				"weight": 400
+			},
+			"color": "#c8c8c8",
+			"alignment": "right",
+			"value": "",
+			"zOrder": 1
+		}
+	]
+}

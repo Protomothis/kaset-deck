@@ -1,0 +1,69 @@
+{
+	"Name": "Kaset Deck",
+	"Description": "macOS 용 YouTube Music 앱 Kaset 을 제어해요: 재생 키, 평가, 볼륨 다이얼, 대기열 탐색.",
+	"com.protomothis.kaset-deck.play-pause": {
+		"Name": "재생 / 일시정지",
+		"Tooltip": "앨범 아트를 보여 주고, 누르면 재생/일시정지해요."
+	},
+	"com.protomothis.kaset-deck.previous": {
+		"Name": "이전 곡",
+		"Tooltip": "이전 곡으로 이동해요."
+	},
+	"com.protomothis.kaset-deck.next": {
+		"Name": "다음 곡",
+		"Tooltip": "다음 곡으로 넘어가요."
+	},
+	"com.protomothis.kaset-deck.like": {
+		"Name": "좋아요",
+		"Tooltip": "현재 곡에 좋아요를 표시해요 (한 번 더 누르면 해제)."
+	},
+	"com.protomothis.kaset-deck.dislike": {
+		"Name": "싫어요",
+		"Tooltip": "현재 곡에 싫어요를 표시해요 (한 번 더 누르면 해제)."
+	},
+	"com.protomothis.kaset-deck.shuffle": {
+		"Name": "셔플",
+		"Tooltip": "셔플을 켜고 꺼요."
+	},
+	"com.protomothis.kaset-deck.repeat": {
+		"Name": "반복",
+		"Tooltip": "반복 끔 → 전체 → 한 곡 순으로 바꿔요."
+	},
+	"com.protomothis.kaset-deck.open": {
+		"Name": "Kaset 열기",
+		"Tooltip": "Kaset 을 앞으로 가져와요. 꺼져 있으면 실행해요."
+	},
+	"com.protomothis.kaset-deck.playback-dial": {
+		"Name": "지금 재생 중",
+		"Tooltip": "현재 곡의 아트워크, 제목, 아티스트, 진행률을 보여 줘요.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "이전 / 다음 곡",
+				"Push": "재생 / 일시정지",
+				"Touch": "탭: 다음 곡 · 길게: 이전 곡"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.volume-dial": {
+		"Name": "볼륨",
+		"Tooltip": "Kaset 볼륨을 조절해요.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "볼륨 조절",
+				"Push": "음소거 / 해제",
+				"Touch": "음소거 / 해제"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.queue-dial": {
+		"Name": "대기열",
+		"Tooltip": "재생 대기열을 넘겨 보고 원하는 곡으로 바로 이동해요.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "대기열 스크롤",
+				"Push": "선택한 곡 재생",
+				"Touch": "탭: 지금 곡으로"
+			}
+		}
+	}
+}

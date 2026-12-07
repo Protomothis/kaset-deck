@@ -1,0 +1,225 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Kaset Deck",
+	"Version": "0.1.0.0",
+	"Author": "Protomothis",
+	"Description": "Control Kaset, the native YouTube Music app for macOS: playback keys, ratings, a volume dial and a queue browser.",
+	"Category": "Kaset Deck",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "15"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "disabled"
+	},
+	"UUID": "com.protomothis.kaset-deck",
+	"Actions": [
+		{
+			"Name": "Play / Pause",
+			"UUID": "com.protomothis.kaset-deck.play-pause",
+			"Icon": "imgs/actions/play-pause/icon",
+			"Tooltip": "Shows the album art; press to play or pause.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-pause/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Previous",
+			"UUID": "com.protomothis.kaset-deck.previous",
+			"Icon": "imgs/actions/previous/icon",
+			"Tooltip": "Goes to the previous track.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Next",
+			"UUID": "com.protomothis.kaset-deck.next",
+			"Icon": "imgs/actions/next/icon",
+			"Tooltip": "Skips to the next track.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Like",
+			"UUID": "com.protomothis.kaset-deck.like",
+			"Icon": "imgs/actions/like/icon",
+			"Tooltip": "Likes the current track (press again to clear).",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/like/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Dislike",
+			"UUID": "com.protomothis.kaset-deck.dislike",
+			"Icon": "imgs/actions/dislike/icon",
+			"Tooltip": "Dislikes the current track (press again to clear).",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/dislike/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Shuffle",
+			"UUID": "com.protomothis.kaset-deck.shuffle",
+			"Icon": "imgs/actions/shuffle/icon",
+			"Tooltip": "Turns shuffle on or off.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/shuffle/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Repeat",
+			"UUID": "com.protomothis.kaset-deck.repeat",
+			"Icon": "imgs/actions/repeat/icon",
+			"Tooltip": "Cycles repeat off → all → one.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/repeat/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Open Kaset",
+			"UUID": "com.protomothis.kaset-deck.open",
+			"Icon": "imgs/actions/open/icon",
+			"Tooltip": "Brings Kaset to the front, starting it if needed.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/open/key",
+					"ShowTitle": false
+				}
+			],
+			"UserTitleEnabled": false
+		},
+		{
+			"Name": "Now Playing",
+			"UUID": "com.protomothis.kaset-deck.playback-dial",
+			"Icon": "imgs/actions/playback-dial/icon",
+			"Tooltip": "Artwork, title, artist and progress of the current track.",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/playback.json",
+				"TriggerDescription": {
+					"Rotate": "Previous / next track",
+					"Push": "Play / Pause",
+					"Touch": "Tap: next · Hold: previous"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/playback-dial/key"
+				}
+			]
+		},
+		{
+			"Name": "Volume",
+			"UUID": "com.protomothis.kaset-deck.volume-dial",
+			"Icon": "imgs/actions/volume-dial/icon",
+			"Tooltip": "Kaset's volume.",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/volume.json",
+				"TriggerDescription": {
+					"Rotate": "Adjust volume",
+					"Push": "Mute / Unmute",
+					"Touch": "Mute / Unmute"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/volume-dial/key"
+				}
+			],
+			"PropertyInspectorPath": "ui/settings.html"
+		},
+		{
+			"Name": "Queue",
+			"UUID": "com.protomothis.kaset-deck.queue-dial",
+			"Icon": "imgs/actions/queue-dial/icon",
+			"Tooltip": "Browse the play queue and jump to any track.",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/explorer.json",
+				"TriggerDescription": {
+					"Rotate": "Scroll the queue",
+					"Push": "Play selected track",
+					"Touch": "Tap: back to current"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/queue-dial/key"
+				}
+			]
+		}
+	],
+	"PropertyInspectorPath": "ui/settings.html",
+	"URL": "https://github.com/Protomothis/kaset-deck"
+}

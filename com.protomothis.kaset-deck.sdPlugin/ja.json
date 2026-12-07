@@ -1,0 +1,69 @@
+{
+	"Name": "Kaset Deck",
+	"Description": "macOS 用 YouTube Music アプリ Kaset を操作: 再生キー、評価、音量ダイヤル、キューブラウザ。",
+	"com.protomothis.kaset-deck.play-pause": {
+		"Name": "再生 / 一時停止",
+		"Tooltip": "アルバムアートを表示し、押すと再生/一時停止します。"
+	},
+	"com.protomothis.kaset-deck.previous": {
+		"Name": "前の曲",
+		"Tooltip": "前の曲に戻ります。"
+	},
+	"com.protomothis.kaset-deck.next": {
+		"Name": "次の曲",
+		"Tooltip": "次の曲にスキップします。"
+	},
+	"com.protomothis.kaset-deck.like": {
+		"Name": "高く評価",
+		"Tooltip": "再生中の曲を高く評価します (もう一度押すと解除)。"
+	},
+	"com.protomothis.kaset-deck.dislike": {
+		"Name": "低く評価",
+		"Tooltip": "再生中の曲を低く評価します (もう一度押すと解除)。"
+	},
+	"com.protomothis.kaset-deck.shuffle": {
+		"Name": "シャッフル",
+		"Tooltip": "シャッフルのオン/オフを切り替えます。"
+	},
+	"com.protomothis.kaset-deck.repeat": {
+		"Name": "リピート",
+		"Tooltip": "リピート オフ → 全曲 → 1曲 の順に切り替えます。"
+	},
+	"com.protomothis.kaset-deck.open": {
+		"Name": "Kaset を開く",
+		"Tooltip": "Kaset を前面に表示します。起動していなければ起動します。"
+	},
+	"com.protomothis.kaset-deck.playback-dial": {
+		"Name": "再生中",
+		"Tooltip": "再生中の曲のアートワーク、タイトル、アーティスト、進行状況を表示します。",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "前 / 次の曲",
+				"Push": "再生 / 一時停止",
+				"Touch": "タップ: 次の曲 · 長押し: 前の曲"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.volume-dial": {
+		"Name": "音量",
+		"Tooltip": "Kaset の音量を調整します。",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "音量調整",
+				"Push": "ミュート / 解除",
+				"Touch": "ミュート / 解除"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.queue-dial": {
+		"Name": "キュー",
+		"Tooltip": "再生キューをめくって、好きな曲にジャンプします。",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "キューをスクロール",
+				"Push": "選択した曲を再生",
+				"Touch": "タップ: 再生中の曲へ"
+			}
+		}
+	}
+}

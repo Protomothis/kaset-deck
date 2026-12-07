@@ -1,0 +1,69 @@
+{
+	"Name": "Kaset Deck",
+	"Description": "Control Kaset, the native YouTube Music app for macOS: playback keys, ratings, a volume dial and a queue browser.",
+	"com.protomothis.kaset-deck.play-pause": {
+		"Name": "Play / Pause",
+		"Tooltip": "Shows the album art; press to play or pause."
+	},
+	"com.protomothis.kaset-deck.previous": {
+		"Name": "Previous",
+		"Tooltip": "Goes to the previous track."
+	},
+	"com.protomothis.kaset-deck.next": {
+		"Name": "Next",
+		"Tooltip": "Skips to the next track."
+	},
+	"com.protomothis.kaset-deck.like": {
+		"Name": "Like",
+		"Tooltip": "Likes the current track (press again to clear)."
+	},
+	"com.protomothis.kaset-deck.dislike": {
+		"Name": "Dislike",
+		"Tooltip": "Dislikes the current track (press again to clear)."
+	},
+	"com.protomothis.kaset-deck.shuffle": {
+		"Name": "Shuffle",
+		"Tooltip": "Turns shuffle on or off."
+	},
+	"com.protomothis.kaset-deck.repeat": {
+		"Name": "Repeat",
+		"Tooltip": "Cycles repeat off → all → one."
+	},
+	"com.protomothis.kaset-deck.open": {
+		"Name": "Open Kaset",
+		"Tooltip": "Brings Kaset to the front, starting it if needed."
+	},
+	"com.protomothis.kaset-deck.playback-dial": {
+		"Name": "Now Playing",
+		"Tooltip": "Artwork, title, artist and progress of the current track.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "Previous / next track",
+				"Push": "Play / Pause",
+				"Touch": "Tap: next · Hold: previous"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.volume-dial": {
+		"Name": "Volume",
+		"Tooltip": "Kaset's volume.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "Adjust volume",
+				"Push": "Mute / Unmute",
+				"Touch": "Mute / Unmute"
+			}
+		}
+	},
+	"com.protomothis.kaset-deck.queue-dial": {
+		"Name": "Queue",
+		"Tooltip": "Browse the play queue and jump to any track.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "Scroll the queue",
+				"Push": "Play selected track",
+				"Touch": "Tap: back to current"
+			}
+		}
+	}
+}
