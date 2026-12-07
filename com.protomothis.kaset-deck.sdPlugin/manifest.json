@@ -29,9 +29,7 @@
 			"UUID": "com.protomothis.kaset-deck.play-pause",
 			"Icon": "imgs/actions/play-pause/icon",
 			"Tooltip": "Shows the album art; press to play or pause.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/play-pause/key",
@@ -45,9 +43,7 @@
 			"UUID": "com.protomothis.kaset-deck.previous",
 			"Icon": "imgs/actions/previous/icon",
 			"Tooltip": "Goes to the previous track.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/previous/key",
@@ -61,9 +57,7 @@
 			"UUID": "com.protomothis.kaset-deck.next",
 			"Icon": "imgs/actions/next/icon",
 			"Tooltip": "Skips to the next track.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/next/key",
@@ -77,9 +71,7 @@
 			"UUID": "com.protomothis.kaset-deck.like",
 			"Icon": "imgs/actions/like/icon",
 			"Tooltip": "Likes the current track (press again to clear).",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/like/key",
@@ -93,9 +85,7 @@
 			"UUID": "com.protomothis.kaset-deck.dislike",
 			"Icon": "imgs/actions/dislike/icon",
 			"Tooltip": "Dislikes the current track (press again to clear).",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/dislike/key",
@@ -109,9 +99,7 @@
 			"UUID": "com.protomothis.kaset-deck.shuffle",
 			"Icon": "imgs/actions/shuffle/icon",
 			"Tooltip": "Turns shuffle on or off.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/shuffle/key",
@@ -125,9 +113,7 @@
 			"UUID": "com.protomothis.kaset-deck.repeat",
 			"Icon": "imgs/actions/repeat/icon",
 			"Tooltip": "Cycles repeat off → all → one.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/repeat/key",
@@ -141,9 +127,7 @@
 			"UUID": "com.protomothis.kaset-deck.open",
 			"Icon": "imgs/actions/open/icon",
 			"Tooltip": "Brings Kaset to the front, starting it if needed.",
-			"Controllers": [
-				"Keypad"
-			],
+			"Controllers": ["Keypad"],
 			"States": [
 				{
 					"Image": "imgs/actions/open/key",
@@ -157,9 +141,7 @@
 			"UUID": "com.protomothis.kaset-deck.playback-dial",
 			"Icon": "imgs/actions/playback-dial/icon",
 			"Tooltip": "Artwork, title, artist and progress of the current track.",
-			"Controllers": [
-				"Encoder"
-			],
+			"Controllers": ["Encoder"],
 			"Encoder": {
 				"layout": "layouts/playback.json",
 				"TriggerDescription": {
@@ -179,9 +161,7 @@
 			"UUID": "com.protomothis.kaset-deck.volume-dial",
 			"Icon": "imgs/actions/volume-dial/icon",
 			"Tooltip": "Kaset's volume.",
-			"Controllers": [
-				"Encoder"
-			],
+			"Controllers": ["Encoder"],
 			"Encoder": {
 				"layout": "layouts/volume.json",
 				"TriggerDescription": {
@@ -202,9 +182,7 @@
 			"UUID": "com.protomothis.kaset-deck.queue-dial",
 			"Icon": "imgs/actions/queue-dial/icon",
 			"Tooltip": "Browse the play queue and jump to any track.",
-			"Controllers": [
-				"Encoder"
-			],
+			"Controllers": ["Encoder"],
 			"Encoder": {
 				"layout": "layouts/explorer.json",
 				"TriggerDescription": {
