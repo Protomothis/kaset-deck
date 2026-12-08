@@ -1,6 +1,6 @@
 {
 	"name": "kaset-deck",
-	"version": "0.2.1",
+	"version": "0.3.0",
 	"description": "Stream Deck + controls for Kaset, the native YouTube Music app for macOS: playback keys, ratings, a volume dial and a queue browser.",
 	"author": "Protomothis",
 	"license": "MIT",
