@@ -48,7 +48,7 @@
 			"rect": [6, 68, 188, 8],
 			"subtype": 0,
 			"bar_bg_c": "#4a4a4a",
-			"bar_fill_c": "#1ed760",
+			"bar_fill_c": "#ff4e45",
 			"border_w": 0,
 			"range": {
 				"min": 0,

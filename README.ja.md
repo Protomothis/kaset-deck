@@ -13,6 +13,8 @@
 [![CI](https://github.com/Protomothis/kaset-deck/actions/workflows/ci.yml/badge.svg)](https://github.com/Protomothis/kaset-deck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+<img src="docs/deck.png" width="560" alt="Stream Deck + で動く Kaset Deck">
+
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
 </div>
