@@ -3,7 +3,7 @@ import { action, type Action, type DialDownEvent, type DialRotateEvent, type Tou
 
 import { t } from "../i18n";
 import { artworkAt, kaset, type Queue } from "../kaset";
-import { ACCENT, artBackground, DIM, fetchArt, fmtTime, glyph, iconSvg } from "../render";
+import { ACCENT, artBackground, artOrLoading, DIM, fetchArt, fmtTime, glyph, iconSvg, prefetchArt } from "../render";
 import { stepSetting, VOLUME_STEPS, type DialSettings } from "../settings";
 import { command, store, type PlayerState } from "../store";
 import { PlayerAction } from "./base";
@@ -154,6 +154,10 @@ export class VolumeDial extends PlayerAction<DialSettings> {
 const LAYOUT_TWO = "layouts/explorer.json";
 const LAYOUT_SOLO = "layouts/explorer-solo.json";
 const BLANK = iconSvg("", "#000000");
+const THUMB_LOADING = iconSvg(glyph.cassette, DIM);
+const THUMB_NONE = iconSvg(glyph.cassette, "#ffffff");
+/** Covers fetched ahead of the cursor in each direction. */
+const PREFETCH = 4;
 /** After this long without touching the dial, the cursor follows the playing track again. */
 const IDLE_MS = 6000;
 const QUEUE_TTL = 4000;
@@ -210,7 +214,9 @@ export class QueueDial extends PlayerAction {
 		const label = (i: number) => (tracks[i] ? `${i === playing ? "▶ " : ""}${tracks[i].name}` : "");
 		const track = tracks[cur];
 		await this.layout(a, track.artist ? LAYOUT_TWO : LAYOUT_SOLO);
-		const thumb = (await fetchArt(artworkAt(track.artworkURL, 68))) ?? iconSvg(glyph.cassette, "#ffffff");
+		// Never wait for a cover: text moves with the dial, the cover follows when it arrives.
+		const thumb = artOrLoading(artworkAt(track.artworkURL, 68), THUMB_LOADING, () => void this.render(a, store.state)) ?? THUMB_NONE;
+		prefetchArt(tracks.slice(Math.max(0, cur - PREFETCH), cur + PREFETCH + 1).map((x) => artworkAt(x.artworkURL, 68)));
 		return this.feedback(a, {
 			header,
 			pos: `${cur + 1}/${tracks.length}`,
