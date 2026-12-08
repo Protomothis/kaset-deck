@@ -22,6 +22,7 @@ const en = {
 	repeatAll: "Repeat all",
 	repeatOne: "Repeat one",
 	openKaset: "Kaset",
+	radio: "Radio",
 };
 
 export type Key = keyof typeof en;
@@ -44,6 +45,7 @@ const ko: Record<Key, string> = {
 	repeatAll: "전체 반복",
 	repeatOne: "한 곡 반복",
 	openKaset: "Kaset",
+	radio: "라디오",
 };
 
 const ja: Record<Key, string> = {
@@ -64,6 +66,7 @@ const ja: Record<Key, string> = {
 	repeatAll: "全曲リピート",
 	repeatOne: "1曲リピート",
 	openKaset: "Kaset",
+	radio: "ラジオ",
 };
 
 const dict: Record<Lang, Record<Key, string>> = { en, ko, ja };

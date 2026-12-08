@@ -123,6 +123,24 @@ export class RepeatKey extends PlayerAction {
 	}
 }
 
+/** Rebuilds the queue as a radio of songs related to the current track. */
+@action({ UUID: "com.protomothis.kaset-deck.radio" })
+export class RadioKey extends PlayerAction {
+	protected render(a: Action<JsonObject>, s: PlayerState) {
+		return this.image(a, keyImage({ glyph: glyph.radio, color: hasTrack(s) ? "#ffffff" : DIM, label: t("radio") }));
+	}
+	override async onKeyDown(ev: KeyDownEvent): Promise<void> {
+		const id = store.state.info?.currentTrack?.videoId;
+		if (!id) return void ev.action.showAlert();
+		await this.run(ev.action, () => kaset.radio(id));
+		for (const scale of [1.2, 1.35, 1.1, 1]) {
+			await ev.action.setImage(keyImage({ glyph: glyph.radio, color: ACCENT, label: t("radio"), scale }));
+			await new Promise((r) => setTimeout(r, 50));
+		}
+		await this.render(ev.action, store.state);
+	}
+}
+
 /** Brings Kaset to the front (starting it if needed). */
 @action({ UUID: "com.protomothis.kaset-deck.open" })
 export class OpenKey extends PlayerAction {

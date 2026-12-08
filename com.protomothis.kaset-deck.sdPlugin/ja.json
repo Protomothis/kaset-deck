@@ -21,6 +21,10 @@
 		"Name": "低く評価",
 		"Tooltip": "再生中の曲を低く評価します (もう一度押すと解除)。"
 	},
+	"com.protomothis.kaset-deck.radio": {
+		"Name": "ラジオ",
+		"Tooltip": "再生中の曲に関連する曲でキューを作り直します (曲は最初から再生されます)。"
+	},
 	"com.protomothis.kaset-deck.shuffle": {
 		"Name": "シャッフル",
 		"Tooltip": "シャッフルのオン/オフを切り替えます。"
