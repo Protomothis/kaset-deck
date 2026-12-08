@@ -21,6 +21,10 @@
 		"Name": "Dislike",
 		"Tooltip": "Dislikes the current track (press again to clear)."
 	},
+	"com.protomothis.kaset-deck.radio": {
+		"Name": "Radio",
+		"Tooltip": "Replaces the queue with songs related to the current track (the track starts over)."
+	},
 	"com.protomothis.kaset-deck.shuffle": {
 		"Name": "Shuffle",
 		"Tooltip": "Turns shuffle on or off."

@@ -21,6 +21,10 @@
 		"Name": "싫어요",
 		"Tooltip": "현재 곡에 싫어요를 표시해요 (한 번 더 누르면 해제)."
 	},
+	"com.protomothis.kaset-deck.radio": {
+		"Name": "라디오",
+		"Tooltip": "지금 곡과 비슷한 곡들로 대기열을 새로 채워요 (지금 곡은 처음부터 다시 재생돼요)."
+	},
 	"com.protomothis.kaset-deck.shuffle": {
 		"Name": "셔플",
 		"Tooltip": "셔플을 켜고 꺼요."

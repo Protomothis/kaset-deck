@@ -43,14 +43,15 @@ No account, no API key: it talks to Kaset right on your Mac.
 
 ### Keys
 
-| Key                 | Press                                           |
-| ------------------- | ----------------------------------------------- |
-| **Play / Pause**    | Play or pause. Shows the album art.             |
-| **Previous / Next** | Skip tracks                                     |
-| **Like / Dislike**  | Rate the current track. Press again to clear.   |
-| **Shuffle**         | Turn shuffle on or off                          |
-| **Repeat**          | Off → All → One                                 |
-| **Open Kaset**      | Bring Kaset to the front, starting it if needed |
+| Key                 | Press                                                    |
+| ------------------- | -------------------------------------------------------- |
+| **Play / Pause**    | Play or pause. Shows the album art.                      |
+| **Previous / Next** | Skip tracks                                              |
+| **Like / Dislike**  | Rate the current track. Press again to clear.            |
+| **Radio**           | Refill the queue with songs related to the current track |
+| **Shuffle**         | Turn shuffle on or off                                   |
+| **Repeat**          | Off → All → One                                          |
+| **Open Kaset**      | Bring Kaset to the front, starting it if needed          |
 
 ### Dials
 

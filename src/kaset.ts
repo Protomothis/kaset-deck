@@ -127,6 +127,11 @@ export const kaset = {
 	cycleRepeat: () => command("cycle repeat"),
 	like: () => command("like track"),
 	dislike: () => command("dislike track"),
+	/** Plays a track and replaces the queue with a radio of related songs. */
+	radio: (videoId: string) => {
+		if (!/^[\w-]{6,20}$/.test(videoId)) throw new KasetError(t("commandFailed"), "failed");
+		return command(`play video "${videoId}"`);
+	},
 	/** Plays the queue entry at `index` (1-based). */
 	playIndex: (index: number) => command(`play track at index ${Math.max(1, Math.round(index))}`),
 	/** Brings Kaset to the front. */
