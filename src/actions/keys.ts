@@ -29,6 +29,7 @@ export class PreviousKey extends PlayerAction {
 		return this.image(a, keyImage({ glyph: glyph.prev, color: hasTrack(s) ? "#ffffff" : DIM }));
 	}
 	override async onKeyDown(ev: KeyDownEvent): Promise<void> {
+		store.skip(-1);
 		await this.run(ev.action, () => kaset.previous());
 	}
 }
@@ -39,6 +40,7 @@ export class NextKey extends PlayerAction {
 		return this.image(a, keyImage({ glyph: glyph.next, color: hasTrack(s) ? "#ffffff" : DIM }));
 	}
 	override async onKeyDown(ev: KeyDownEvent): Promise<void> {
+		store.skip(1);
 		await this.run(ev.action, () => kaset.next());
 	}
 }
@@ -132,7 +134,8 @@ export class RadioKey extends PlayerAction {
 	override async onKeyDown(ev: KeyDownEvent): Promise<void> {
 		const id = store.state.info?.currentTrack?.videoId;
 		if (!id) return void ev.action.showAlert();
-		await this.run(ev.action, () => kaset.radio(id));
+		const ok = await this.run(ev.action, () => kaset.radio(id));
+		if (ok) store.reloadQueueSoon();
 		for (const scale of [1.2, 1.35, 1.1, 1]) {
 			await ev.action.setImage(keyImage({ glyph: glyph.radio, color: ACCENT, label: t("radio"), scale }));
 			await new Promise((r) => setTimeout(r, 50));
