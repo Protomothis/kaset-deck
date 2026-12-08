@@ -2,8 +2,9 @@ import type { JsonObject } from "@elgato/utils";
 import { action, type Action, type DialDownEvent, type DialRotateEvent, type TouchTapEvent } from "@elgato/streamdeck";
 
 import { t } from "../i18n";
-import { artworkAt, kaset, type Queue } from "../kaset";
-import { ACCENT, artBackground, DIM, fetchArt, fmtTime, glyph, iconSvg } from "../render";
+import { Accel } from "../accel";
+import { artworkAt, kaset } from "../kaset";
+import { ACCENT, artBackground, artOrLoading, DIM, fetchArt, fmtTime, glyph, iconSvg, prefetchArt } from "../render";
 import { stepSetting, VOLUME_STEPS, type DialSettings } from "../settings";
 import { command, store, type PlayerState } from "../store";
 import { PlayerAction } from "./base";
@@ -54,6 +55,7 @@ export class PlaybackDial extends PlayerAction {
 	override async onDialRotate(ev: DialRotateEvent): Promise<void> {
 		if (Date.now() - this.lastSkip < 400) return;
 		this.lastSkip = Date.now();
+		store.skip(ev.payload.ticks > 0 ? 1 : -1);
 		if (!(await command(() => (ev.payload.ticks > 0 ? kaset.next() : kaset.previous())))) alert(ev.action);
 	}
 
@@ -64,6 +66,7 @@ export class PlaybackDial extends PlayerAction {
 	}
 
 	override async onTouchTap(ev: TouchTapEvent): Promise<void> {
+		store.skip(ev.payload.hold ? -1 : 1);
 		if (!(await command(() => (ev.payload.hold ? kaset.previous() : kaset.next())))) alert(ev.action);
 	}
 }
@@ -154,54 +157,32 @@ export class VolumeDial extends PlayerAction<DialSettings> {
 const LAYOUT_TWO = "layouts/explorer.json";
 const LAYOUT_SOLO = "layouts/explorer-solo.json";
 const BLANK = iconSvg("", "#000000");
+const THUMB_LOADING = iconSvg(glyph.cassette, DIM);
+const THUMB_NONE = iconSvg(glyph.cassette, "#ffffff");
+/** Covers fetched ahead of the cursor in each direction. */
+const PREFETCH = 4;
 /** After this long without touching the dial, the cursor follows the playing track again. */
 const IDLE_MS = 6000;
-const QUEUE_TTL = 4000;
 
 /** Browse Kaset's play queue: rotate to scroll, press to play the selected track, tap to return. */
 @action({ UUID: "com.protomothis.kaset-deck.queue-dial" })
 export class QueueDial extends PlayerAction {
 	protected override marqueeMs = 400;
-	private queue?: Queue;
-	private loadedAt = 0;
-	private loading?: Promise<void>;
 	/** 0-based cursor per action. */
 	private cursors = new Map<string, number>();
 	private touched = new Map<string, number>();
-	private lastVideo?: string;
-
-	/** Reloads the queue when it is stale or the playing track changed. */
-	private load(s: PlayerState): void {
-		const video = s.info?.currentTrack?.videoId;
-		const stale = Date.now() - this.loadedAt > QUEUE_TTL || video !== this.lastVideo;
-		if (!s.running || this.loading || !stale) return;
-		this.lastVideo = video;
-		this.loading = kaset
-			.queue()
-			.then((q) => {
-				this.queue = q;
-				this.loadedAt = Date.now();
-			})
-			.catch(() => {
-				this.loadedAt = Date.now();
-			})
-			.finally(() => {
-				this.loading = undefined;
-				this.renderAll();
-			});
-	}
+	private accel = new Accel();
 
 	protected async render(a: Action<JsonObject>, s: PlayerState): Promise<void> {
-		this.load(s);
-		const tracks = this.queue?.tracks ?? [];
+		const tracks = s.queue?.tracks ?? [];
 		const header = t("queue");
 		if (!s.running || !tracks.length) {
 			await this.layout(a, LAYOUT_SOLO);
-			const msg = !s.running ? (s.error ?? t("notRunning")) : this.loading ? t("loading") : t("queueEmpty");
+			const msg = !s.running ? (s.error ?? t("notRunning")) : s.queueLoading ? t("loading") : t("queueEmpty");
 			return this.feedback(a, { header, pos: "", thumb: BLANK, prev: "", cur: { value: this.scroll(a, "cur", msg, 146, 16), color: DIM }, next: "" });
 		}
 
-		const playing = Math.max(0, (this.queue?.currentIndex ?? 1) - 1);
+		const playing = Math.max(0, (s.queue?.currentIndex ?? 1) - 1);
 		let cur = this.cursors.get(a.id) ?? playing;
 		if (Date.now() - (this.touched.get(a.id) ?? 0) > IDLE_MS) cur = playing;
 		cur = Math.max(0, Math.min(cur, tracks.length - 1));
@@ -210,7 +191,9 @@ export class QueueDial extends PlayerAction {
 		const label = (i: number) => (tracks[i] ? `${i === playing ? "▶ " : ""}${tracks[i].name}` : "");
 		const track = tracks[cur];
 		await this.layout(a, track.artist ? LAYOUT_TWO : LAYOUT_SOLO);
-		const thumb = (await fetchArt(artworkAt(track.artworkURL, 68))) ?? iconSvg(glyph.cassette, "#ffffff");
+		// Never wait for a cover: text moves with the dial, the cover follows when it arrives.
+		const thumb = artOrLoading(artworkAt(track.artworkURL, 68), THUMB_LOADING, () => void this.render(a, store.state)) ?? THUMB_NONE;
+		prefetchArt(tracks.slice(Math.max(0, cur - PREFETCH), cur + PREFETCH + 1).map((x) => artworkAt(x.artworkURL, 68)));
 		return this.feedback(a, {
 			header,
 			pos: `${cur + 1}/${tracks.length}`,
@@ -223,10 +206,10 @@ export class QueueDial extends PlayerAction {
 	}
 
 	override onDialRotate(ev: DialRotateEvent): void {
-		const n = this.queue?.tracks.length ?? 0;
+		const n = store.state.queue?.tracks.length ?? 0;
 		if (!n) return;
 		const cur = this.cursors.get(ev.action.id) ?? 0;
-		this.cursors.set(ev.action.id, Math.max(0, Math.min(n - 1, cur + ev.payload.ticks)));
+		this.cursors.set(ev.action.id, Math.max(0, Math.min(n - 1, cur + this.accel.ticks(ev.payload.ticks, n))));
 		this.touched.set(ev.action.id, Date.now());
 		void this.render(ev.action, store.state);
 	}
@@ -234,16 +217,18 @@ export class QueueDial extends PlayerAction {
 	/** Press: play the selected track (captured on press, so a slight turn can't change it). */
 	override async onDialDown(ev: DialDownEvent): Promise<void> {
 		const cur = this.cursors.get(ev.action.id);
-		if (cur === undefined || !this.queue?.tracks[cur]) return void ev.action.showAlert();
-		this.touched.set(ev.action.id, 0);
-		this.loadedAt = 0;
+		const track = cur === undefined ? undefined : store.state.queue?.tracks[cur];
+		if (cur === undefined || !track) return void ev.action.showAlert();
+		// Keep the cursor on the chosen track; it follows playback again once Kaset has switched.
+		this.touched.set(ev.action.id, Date.now());
+		store.show(track);
 		if (!(await command(() => kaset.playIndex(cur + 1)))) alert(ev.action);
 	}
 
 	/** Tap: jump back to the playing track. */
 	override onTouchTap(ev: TouchTapEvent): void {
 		this.touched.set(ev.action.id, 0);
-		this.loadedAt = 0;
+		void store.loadQueue();
 		void this.render(ev.action, store.state);
 	}
 }

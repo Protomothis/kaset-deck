@@ -105,10 +105,34 @@ export function fetchArt(url: string | undefined): Promise<string | undefined> {
 				r.ok ? `data:${r.headers.get("content-type") ?? "image/jpeg"};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}` : undefined,
 			)
 			.catch(() => undefined);
+		void p.then((v) => artReady.set(url, v));
 		artCache.set(url, p);
-		if (artCache.size > 120) artCache.delete(artCache.keys().next().value!);
+		if (artCache.size > 120) {
+			const oldest = artCache.keys().next().value!;
+			artCache.delete(oldest);
+			artReady.delete(oldest);
+		}
 	}
 	return p;
+}
+
+/** Resolved art, so list dials can draw a cached cover without waiting. */
+const artReady = new Map<string, string | undefined>();
+
+/**
+ * Art for a fast-scrolling list: the cached image right away, or `loading` while it downloads
+ * (then `onReady` runs so the caller can redraw). Undefined when there is no image.
+ */
+export function artOrLoading(url: string | undefined, loading: string, onReady: () => void): string | undefined {
+	if (!url) return undefined;
+	if (artReady.has(url)) return artReady.get(url);
+	void fetchArt(url).then(onReady);
+	return loading;
+}
+
+/** Starts downloading covers the user is likely to scroll to next. */
+export function prefetchArt(urls: (string | undefined)[]): void {
+	for (const url of urls) if (url) void fetchArt(url);
 }
 
 /** Full touch-strip background (200×100) made from album art, darkened for legibility. */
