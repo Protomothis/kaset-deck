@@ -13,6 +13,8 @@ No account, no API key: it talks to Kaset right on your Mac.
 [![CI](https://github.com/Protomothis/kaset-deck/actions/workflows/ci.yml/badge.svg)](https://github.com/Protomothis/kaset-deck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+<img src="docs/deck.png" width="560" alt="Kaset Deck on a Stream Deck +">
+
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 </div>
